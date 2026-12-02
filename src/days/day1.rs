@@ -30,6 +30,23 @@ impl Solution for DaySolution {
     }
 
     fn solve_part2(&self, input: Vec<String>) -> Result<Self::Output, String> {
-        Ok(1)
+        let mut counts: HashMap<u32, u32> = HashMap::new();
+
+        for line in input {
+            let num = line.parse::<u32>().unwrap();
+
+            *counts.entry(num).or_insert(0) += 1;
+        }
+
+        let mut counts = counts.into_iter()
+            .collect::<Vec<_>>();
+
+        counts.sort_by(|(_, a_cnt), (_, b_cnt)| a_cnt.cmp(b_cnt));
+
+        let answer = counts.iter()
+            .take(3)
+            .fold(1, |acc, (num, _)| acc * num);
+
+        Ok(answer)
     }
 }
