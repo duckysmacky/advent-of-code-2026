@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use super::Solution;
 
 #[derive(Default)]
@@ -17,6 +19,20 @@ fn move_to(pos: &mut usize, waypont: char) {
     *pos += moved;
 }
 
+fn get_furthest(instructions: &HashMap<char, u32>, current: char) -> (char, usize) {
+    let mut furthest = current;
+    let mut i = WAYPOINTS.iter().position(|c| *c == current).unwrap();
+    let mut distance = WAYPOINTS.len();
+
+    while instructions.get(&furthest).unwrap_or(&0) == &0 {
+        i = if i == 0 { WAYPOINTS.len() - 1 } else { i - 1 };
+        furthest = WAYPOINTS[i];
+        distance -= 1;
+    }
+
+    (furthest, distance)
+}
+
 impl Solution for DaySolution {
     type Output = usize;
 
@@ -31,6 +47,28 @@ impl Solution for DaySolution {
     }
 
     fn solve_part2(&self, input: Vec<String>) -> Result<Self::Output, String> {
-        Ok(0)
+        let mut instructions: HashMap<char, u32> = HashMap::new();
+
+        input[0].chars()
+            .into_iter()
+            .for_each(|c| *instructions.entry(c).or_insert(0) += 1);
+
+        let mut current = 'r';
+
+        let mut total = 0;
+        while !instructions.is_empty() {
+            let (furthest, distance) = get_furthest(&instructions, current);
+
+            let entry = instructions.entry(furthest).or_insert(1);
+            *entry -= 1;
+            if *entry == 0 {
+                instructions.remove(&furthest);
+            }
+
+            current = furthest;
+            total += distance;
+        }
+
+        Ok(total)
     }
 }
