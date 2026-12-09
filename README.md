@@ -22,7 +22,7 @@ This table contains the speeds for each day's solutions. Simply for show-off
 | --- | ------ | ------ |
 | 1 | 0.253ms | 0.234ms |
 | 2 | 0.036ms | 0.132ms |
-| 2 | 0.711ms | - |
+| 2 | 0.711ms | 99.944ms |
 
 ## Runner engine
 
