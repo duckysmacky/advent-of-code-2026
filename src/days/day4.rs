@@ -25,7 +25,7 @@ impl Solution for DaySolution {
                                     prev_seq[i] = *color;
                                     continue 'colors;
                                 },
-                                prev_color if *color == '?' => {
+                                _ if *color == '?' => {
                                     continue 'colors;
                                 },
                                 _ => {
@@ -65,7 +65,7 @@ impl Solution for DaySolution {
                             prev_seq[i] = *color;
                             continue 'colors;
                         },
-                        prev_color if *color == '?' => {
+                        _ if *color == '?' => {
                             continue 'colors;
                         },
                         _ => {
