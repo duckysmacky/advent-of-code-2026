@@ -1,4 +1,4 @@
-use std::{collections::HashSet, iter::successors};
+use std::collections::HashSet;
 
 use crate::days::day5::Button::Multiply;
 
@@ -105,22 +105,8 @@ fn to_octal_digits(mut n: u32) -> u32 {
     digits.iter().fold(0, |acc, &d| acc * 10 + d)
 }
 
-fn press(
-    buttons: &Vec<Button>,
-    nums: &mut HashSet<u32>, 
-    mut num: u32, 
-    mut presses: u8,
-    button: &Button,
-) {
-    num = button.apply(num);
-    presses += 1;
-    nums.insert(num);
-
-    if presses >= 3 { return; }
-
-    for button in buttons {
-        press(buttons, nums, num, presses, button);
-    }
+fn count_digits(n: u32) -> u32 {
+    n.checked_ilog10().unwrap_or(0) + 1
 }
 
 impl Solution for DaySolution {
@@ -137,6 +123,24 @@ impl Solution for DaySolution {
         let mut nums = HashSet::new();
         nums.insert(0);
 
+        fn press(
+            buttons: &Vec<Button>,
+            nums: &mut HashSet<u32>, 
+            mut num: u32, 
+            mut presses: u8,
+            button: &Button,
+        ) {
+            num = button.apply(num);
+            presses += 1;
+            nums.insert(num);
+
+            if presses >= 3 { return; }
+
+            for button in buttons {
+                press(buttons, nums, num, presses, button);
+            }
+        }
+
         for button in &buttons {
             press(&buttons, &mut nums, 0, 0, button);
         }
@@ -147,6 +151,41 @@ impl Solution for DaySolution {
     }
 
     fn solve_part2(&self, input: Vec<String>) -> Result<Self::Output, String> {
-        Ok(0)
+        let buttons = input.into_iter()
+            .next()
+            .unwrap()
+            .split_whitespace()
+            .map(|b| Button::parse(b).unwrap())
+            .collect::<Vec<Button>>();
+
+        let mut nums = HashSet::new();
+        nums.insert(0);
+
+        fn press(
+            buttons: &Vec<Button>,
+            nums: &mut HashSet<u32>, 
+            mut num: u32, 
+            mut presses: u8,
+            button: &Button,
+        ) {
+            num = button.apply(num);
+            presses += 1;
+
+            if count_digits(num) > 4 || nums.contains(&num) { return; }
+            
+            nums.insert(num);
+
+            for button in buttons {
+                press(buttons, nums, num, presses, button);
+            }
+        }
+
+        for button in &buttons {
+            press(&buttons, &mut nums, 0, 0, button);
+        }
+
+        let sum = nums.into_iter().sum();
+
+        Ok(sum)
     }
 }
