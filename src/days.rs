@@ -9,6 +9,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 trait Solution : Default {
     type Output: Display + Debug;
@@ -24,6 +25,7 @@ static SOLUTION_REGISTRY: LazyLock<HashMap<u8, SolutionRunner>> = LazyLock::new(
     (2, run_solution::<day2::DaySolution> as SolutionRunner),
     (3, run_solution::<day3::DaySolution> as SolutionRunner),
     (4, run_solution::<day4::DaySolution> as SolutionRunner),
+    (5, run_solution::<day5::DaySolution> as SolutionRunner),
 ]));
 
 fn run_solution<S: Solution>(input: Vec<String>, part: u8) -> Result<(), String> {
